@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Moiz Sajjad</title>
+<meta name="claude:search" content="Personal portfolio of an AI engineer. An interactive diagram shows how each client system works, with animated data moving through its pipeline, plus key figures, a timeline of roles, a clickable skills map and links to code. Pale ice background with deep ink text and a hot pink accent.">
+<meta name="description" content="Muhammad Moiz Sajjad, AI engineer. LLM agents, RAG, document AI and real-time web apps shipped to client production. Open to remote and on-site roles.">
+<meta property="og:title" content="Muhammad Moiz Sajjad, AI engineer">
+<meta property="og:description" content="AI support desks, document automation, lead pipelines and forecasting models, built for real clients.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moizsajjad.github.io">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306222e'/%3E%3Ccircle cx='22' cy='32' r='7' fill='%23dff1f7'/%3E%3Ccircle cx='42' cy='32' r='7' fill='%23ff2e7e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3d1);
+  --card:light-dark(#f4fbfd,#0b3242);--line:light-dark(#b6d6e1,#1d4b5c);--pink:#ff2e7e;--deep:#06222e;--ice:#dff1f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.015em;margin-bottom:10px}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:62ch}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px;padding-inline:max(5vw,16px)}
+nav .me{font-family:"Space Grotesk",sans-serif;font-weight:600;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:20px}
+nav .links a{text-decoration:none;color:var(--soft);font-size:15px}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{margin:14px 0 18px}
+.where{font-size:15px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#19c37d;box-shadow:0 0 0 4px color-mix(in srgb,#19c37d 25%,transparent)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.viewer{background:var(--deep);color:var(--ice);border-radius:22px;padding:18px 18px 20px;box-shadow:0 30px 60px -30px rgba(6,34,46,.55)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid #1d4b5c;background:transparent;color:#9fc3d1;font:500 14px Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.tabs button[aria-selected=true]{background:var(--ice);color:var(--deep);border-color:var(--ice)}
+.tabs button:hover{color:var(--ice)}
+.tabs button[aria-selected=true]:hover{color:var(--deep)}
+#flow{display:block;width:100%;margin:16px 0 8px}
+#flow .node rect{fill:#0b3242;stroke:#2a6378;stroke-width:1.2;transition:fill .25s,stroke .25s}
+#flow .node.on rect{fill:#123e50;stroke:var(--pink)}
+#flow .node text{fill:#dff1f7;font:500 13px Inter,sans-serif}
+#flow .node .k{fill:#7fa8b8;font-size:11.5px}
+#flow .wire{stroke:#2a6378;stroke-width:2;fill:none;stroke-dasharray:4 6}
+#flow .pk{fill:var(--pink)}
+#flow .pk.b{fill:#dff1f7}
+.cap{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #1d4b5c;padding-top:14px}
+.cap p{color:#b9d6e1;font-size:15px;flex:1 1 260px}
+.cap .m{flex:0 1 auto;max-width:170px}
+.cap .m b{display:block;font:600 32px/1 "Space Grotesk",sans-serif;color:var(--pink)}
+.cap .m span{font-size:13px;color:#9fc3d1}
+
+/* figures */
+.figs{background:var(--ink);color:var(--bg)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px}
+.figs b{display:block;font:600 clamp(34px,4vw,46px)/1 "Space Grotesk",sans-serif}
+.figs b em{font-style:normal;color:var(--pink)}
+.figs span{display:block;margin-top:8px;font-size:14.5px;opacity:.8;max-width:24ch}
+
+/* work */
+.work{display:grid;gap:18px;margin-top:30px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(18px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);transition:border-color .25s,box-shadow .25s,opacity .25s,transform .25s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(6,34,46,.5)}
+.proj .tag{font-size:13.5px;color:var(--soft)}
+.proj h3{margin:6px 0 10px}
+.proj .big{font:600 30px/1 "Space Grotesk",sans-serif;color:var(--pink);margin-top:16px}
+.proj .big small{display:block;font:400 13.5px Inter,sans-serif;color:var(--soft);margin-top:6px}
+.proj ul{margin:0;padding-left:18px;color:var(--ink)}
+.proj li{margin-bottom:7px}
+.proj li::marker{color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.chip.hit{background:var(--pink);color:#fff}
+.work.filtering .proj:not(.match){opacity:.35}
+.work.filtering .proj.match{border-color:var(--pink)}
+
+/* timeline */
+.tl{margin-top:30px;display:grid;gap:10px;--lab:clamp(120px,22vw,240px)}
+.axis{position:relative;height:26px;font-size:13px;color:var(--soft);margin-left:var(--lab);border-bottom:1px solid var(--line)}
+.axis span{position:absolute;top:0;padding-left:5px;border-left:1px solid var(--line);height:26px}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center}
+.row .who{font-size:14.5px;padding-right:14px;line-height:1.3}
+.row .who small{display:block;color:var(--soft);font-size:13px}
+.track{position:relative;height:30px;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:8px}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;background:var(--ink);transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.bar.part{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,color-mix(in srgb,var(--soft) 55%,transparent) 6px 12px)}
+.bar.now{background:var(--pink)}
+.bar.edu{background:transparent;border:2px solid var(--soft)}
+@keyframes grow{from{transform:scaleX(0)}}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13.5px;color:var(--soft);margin-top:12px;margin-left:var(--lab)}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:3px;vertical-align:middle;margin-right:6px}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 34px;margin-top:28px}
+.sk h3{font-size:16px;margin-bottom:10px;font-family:Inter,sans-serif}
+.sk .opts{display:flex;flex-wrap:wrap;gap:7px}
+.sk button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.sk button:hover{border-color:var(--ink)}
+.sk button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.sk button sup{font-size:11px;opacity:.7;margin-left:3px}
+#skillout{margin-top:22px;min-height:28px;font-size:15.5px}
+#skillout b{color:var(--pink)}
+
+/* repos */
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:28px}
+.repo{display:block;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .15s,border-color .15s}
+.repo:hover{transform:translateY(-3px);border-color:var(--ink)}
+.repo b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:6px}
+.repo span{color:var(--soft);font-size:14.5px}
+.repo em{display:block;margin-top:12px;font-style:normal;font-size:13px;color:var(--soft)}
+
+/* contact */
+.contact{background:var(--pink);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+.contact h2{font-size:clamp(32px,4.6vw,52px);max-width:16ch}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.solid{background:#fff;color:var(--pink)}
+footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1240px;margin:0 auto}
+
+@media(max-width:900px){
+  .hero .wrap,.proj{grid-template-columns:minmax(0,1fr)}
+  nav .links{display:none}
+}
+@media(max-width:600px){.legend{margin-left:0;gap:8px 16px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="me" href="#top">Moiz Sajjad</a>
+    <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#code">Code</a></div>
+    <a class="btn solid" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="where"><span class="dot" aria-hidden="true"></span>Rawalpindi, Pakistan · open to remote and on-site</div>
+      <h1>I build AI systems that clients run every day.</h1>
+      <p class="lead">I'm Moiz, an AI engineer at Aridian Technologies. I work directly with clients and ship LLM agents, RAG, document automation and real-time web apps into production, then keep them running.</p>
+      <div class="ctas">
+        <a class="btn pink" href="mailto:moizsajjad2010@gmail.com">Email me</a>
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn" href="https://www.linkedin.com/in/muhammadmoizsajjad" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="viewer" aria-label="How my systems work">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <svg id="flow" role="img" aria-labelledby="flowcap"></svg>
+      <div class="cap">
+        <p id="flowcap"></p>
+        <div class="m"><b id="flowm"></b><span id="flowml"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="figs band" aria-label="Key figures">
+  <div class="wrap" id="figs"></div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">Client systems built at Aridian Technologies. The code is private, so here is what each one does and what I did.</p>
+    <div class="work" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="experience" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Where I've worked</h2>
+    <p class="lead">Freelance work ran part-time alongside university and my first roles, which is why the bars overlap.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills, tied to real work</h2>
+    <p class="lead">Pick a skill to see which projects above use it. The small number is how many.</p>
+    <div class="sk" id="sk"></div>
+    <p id="skillout" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band" id="code" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Open source</h2>
+    <p class="lead">Public projects on GitHub, mostly deep learning and RAG.</p>
+    <div class="repos" id="repos"></div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <h2>Have an AI system to ship? Let's talk.</h2>
+    <div class="ctas" style="margin:0">
+      <a class="btn solid" href="mailto:moizsajjad2010@gmail.com">moizsajjad2010@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/muhammadmoizsajjad" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/MoizSajjad" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer><span>Muhammad Moiz Sajjad · AI engineer</span><span>BS Data Science, FAST-NUCES Islamabad</span></footer>
+
+<script>
+{
+const flows = [
+  { id:'fl', name:'Support desk', cap:'Frontline Ticketing. An AI agent answers customers first; when it can\'t help, the chat moves to a live agent, and hard issues become tickets for engineers.',
+    m:'~0.3 s', ml:'live alerts to every agent desk',
+    nodes:[['Customer','chat widget'],['AI agent','RAG · Pinecone'],['Live queue','wait estimate'],['Agent desk','claim · reply'],['Engineers','ticket']] },
+  { id:'pr', name:'Proposals', cap:'Automated proposal generation. A 19-field intake form becomes a branded, multi-page Google Docs proposal.',
+    m:'500+', ml:'proposals generated, each in under 14 s',
+    nodes:[['Intake form','19 fields'],['n8n logic','tailored text'],['Street View','property photo'],['Google Docs','layout'],['Proposal','ready to send']] },
+  { id:'co', name:'Lead pipeline', cap:'Colonial Electric. Posts from local Facebook groups are matched to the client\'s services, scored, and answered with drafts a person approves.',
+    m:'0–100', ml:'lead score, with a Claude judge',
+    nodes:[['Facebook','38 groups'],['Lead score','LLM · 0–100'],['Draft','comment · DM'],['Judge','Claude'],['Dashboard','staff approve']] },
+  { id:'sm', name:'Study assistant', cap:'Terence StudyMate AI (in progress). Exam PDFs become structured questions that router, retrieval and solver agents use to help students.',
+    m:'O & A', ml:'level GCE papers ingested',
+    nodes:[['Exam PDFs','GCE papers'],['Extraction','Gemini vision'],['Router','intent · subject'],['Retrieval','hybrid search'],['Student','app · WhatsApp']] },
+  { id:'pe', name:'Forecasting', cap:'Platinum Eagle. A CNN-Transformer trained on generated flight data forecasts aircraft structural strain, served from a GPU API.',
+    m:'2.2 TB', ml:'of generated training data',
+    nodes:[['Generator','physics model'],['Flights','20 × 6,000'],['CNN','per flight'],['Transformer','across flights'],['GPU API','Redis cache']] },
+  { id:'vo', name:'Voice agent', cap:'Voice and chat booking assistant. Phone calls stream to the OpenAI Realtime API, which books flights through calendar and CRM tools.',
+    m:'~95%', ml:'intent accuracy in internal testing',
+    nodes:[['Phone call','Twilio'],['FastAPI','WebSocket'],['Realtime','OpenAI'],['Calendar','booking tools'],['CRM','n8n']] },
+];
+
+const figs = [
+  ['500+','proposals generated by one client'],
+  ['<14 s','to write each proposal'],
+  ['~58%','fewer background requests per agent tab'],
+  ['~0.3 s','for live alerts to reach every agent'],
+  ['2.2 TB','of training data generated for one model'],
+];
+
+const projects = [
+  { t:'Frontline Ticketing', tag:'Client production · AI customer support', big:'~58%', bigl:'fewer background requests after moving to Server-Sent Events',
+    d:'An AI support agent answers customers first. When it can\'t help, the chat moves to a live human agent, and hard issues become tickets for the engineering team.',
+    li:['n8n and LangChain agent with intent routing and multi-namespace RAG over Pinecone, plus a Redis cache for repeated questions.',
+        'Embeddable chat widget, a live queue with position and wait estimates, a claim workflow, and automatic hand-back to the AI.',
+        'Agent and engineer desks in about 7,400 lines of JavaScript, HTML and CSS, with live alerts in about 0.3 seconds.',
+        'One Flask app with three role-based portals, deployed on AWS EC2 behind Caddy with Docker and PM2.'],
+    s:['Python','Flask','JavaScript','LangChain','n8n','OpenAI','Pinecone','Redis','PostgreSQL','SSE','AWS','Docker'] },
+  { t:'Automated proposal generation', tag:'Client production · Document automation', big:'500+', bigl:'proposals generated so far, each in under 14 seconds',
+    d:'A property-services client fills in one form and gets a branded, multi-page proposal in Google Docs, tailored to the client\'s situation.',
+    li:['n8n workflow from a 19-field intake form to a finished Google Docs proposal.',
+        'Content logic tailors objectives, scope of services and fees to each case.',
+        'Google Docs API layout: Street View photo of the property, page breaks, signature and footer.'],
+    s:['n8n','JavaScript','Google APIs','HTML'] },
+  { t:'Colonial Electric', tag:'Client project · Team of 2 · Lead generation', big:'38', bigl:'local Facebook groups watched for electrical jobs',
+    d:'Finds homeowners asking for electrical work, matches them to the client\'s services and drafts replies. My part was the AI pipeline and the dashboard.',
+    li:['AI pipeline that scores each post as a lead (0–100) and drafts a comment and DM that pair the pain point with the right service.',
+        'A Claude judge scores every draft for safety and quality and triggers up to two rewrites.',
+        'Next.js and Supabase dashboard with live updates, three autonomy modes, a daily posting cap and an audit log.'],
+    s:['TypeScript','Next.js','React','Tailwind CSS','Supabase','OpenAI','Claude','AI agents'] },
+  { t:'Terence StudyMate AI', tag:'Client project · In progress · AI agents', big:'GCE', bigl:'O and A Level exam papers turned into a question bank',
+    d:'A study assistant for students, served in an app, on WhatsApp and through a partner API.',
+    li:['Designed the ingestion and extraction pipeline that turns exam PDFs into structured, validated questions with Gemini, including figure crops.',
+        'Building the router agent: rules first, a small model only when unsure, and a clarifying question when a request is unclear.',
+        'Building the retrieval agent (semantic and keyword search, re-ranking) and the subject solver agents.'],
+    s:['Python','Flask','Gemini','AI agents','Pinecone','Supabase','RAG'] },
+  { t:'Platinum Eagle', tag:'Client production · Forecasting', big:'422–542 µε', bigl:'mean error on a held-out aircraft, next 50 flights',
+    d:'Forecasts aircraft structural strain for a structural health monitoring product.',
+    li:['Hierarchical CNN-Transformer: a CNN per flight, a Transformer across flights, rolling forward to 6,000 flights.',
+        'Physics-based generator of flight loads, damage and anomalies that produced 2.2 TB of training data.',
+        'GPU FastAPI service with Redis-cached forecasts and one model per sensor family.'],
+    s:['Python','PyTorch','FastAPI','Redis','Time series'] },
+  { t:'Voice and chat booking assistant', tag:'Client work · Voice AI', big:'~95%', bigl:'intent accuracy and 50% lower handling time in internal testing',
+    d:'Books, finds and changes flight bookings by phone or chat, connected to the client\'s CRMs.',
+    li:['Twilio Media Streams bridged to the OpenAI Realtime API over FastAPI WebSockets, with barge-in.',
+        'Google Calendar tools to create, find and update bookings; HubSpot, Zoho and Monday.com through n8n.'],
+    s:['Python','FastAPI','OpenAI','Twilio','WebSockets','n8n'] },
+];
+
+const roles = [
+  ['AI Engineer','Aridian Technologies','2026-02','2026-12','now'],
+  ['Associate AI Engineer','Sauverse','2025-09','2026-01',''],
+  ['Full Stack AI Engineer','Invisio Solutions · freelance','2024-05','2026-06','part'],
+  ['Data Analytics Intern','IMARAT','2024-07','2024-08',''],
+  ['BS Data Science','FAST-NUCES Islamabad','2021-08','2025-12','edu'],
+];
+
+const skills = [
+  ['AI and agents',['LangChain','OpenAI','Claude','Gemini','RAG','AI agents','n8n']],
+  ['Machine learning',['PyTorch','Time series']],
+  ['Frontend',['JavaScript','TypeScript','React','Next.js','Tailwind CSS','HTML']],
+  ['Backend and real-time',['Python','Flask','FastAPI','SSE','WebSockets','Twilio']],
+  ['Data',['PostgreSQL','Supabase','Pinecone','Redis']],
+  ['Cloud and integrations',['AWS','Docker','Google APIs']],
+];
+
+const repos = [
+  ['Agentic-Rag-System','Agentic RAG with self-correction','Planner, retriever, verifier and memory agents that catch and fix hallucinated answers.','Python'],
+  ['English-Urdu-Neural-Machine-Translation-with-LSTM-and-Transformer-Architectures-on-the-UMC005-Corpus','English–Urdu translation','LSTM with attention against a Transformer, trained from scratch on a small corpus.','PyTorch'],
+  ['Legal-Clause-Similarity-Detection','Legal clause similarity','Siamese BiLSTM against BiLSTM with additive attention.','PyTorch'],
+  ['Signature-Identification-CNN-HOG-SVM','Signature identification','CNN against HOG + SVM on 64 signers, up to 99.6% accuracy.','Python'],
+  ['Innovate-mlops-pipeline','End-to-end MLOps','Airflow, MLflow, DVC, Jenkins, GitHub Actions, Docker and Kubernetes.','Python'],
+  ['Comparative-Analysis-of-CNN-Vision-Transformer-and-ResNet-18-on-CIFAR-10','CNN, ViT and ResNet-18','Three architectures compared on CIFAR-10, with a Gradio demo.','PyTorch'],
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- figures, projects, repos ---------- */
+$('figs').innerHTML = figs.map(([n,l]) => {
+  const m = String(n).match(/^([<~]?)(.*)$/);
+  return `<div><b><em>${esc(m[1])}</em>${esc(m[2])}</b><span>${esc(l)}</span></div>`;
+}).join('');
+
+$('projects').innerHTML = projects.map((p) => `
+  <article class="proj" data-s="${esc(p.s.join('|'))}">
+    <div>
+      <div class="tag">${esc(p.tag)}</div>
+      <h3>${esc(p.t)}</h3>
+      <p>${esc(p.d)}</p>
+      <div class="big">${esc(p.big)}<small>${esc(p.bigl)}</small></div>
+    </div>
+    <div>
+      <ul>${p.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="chips">${p.s.map(x => `<span class="chip" data-k="${esc(x)}">${esc(x)}</span>`).join('')}</div>
+    </div>
+  </article>`).join('');
+
+$('repos').innerHTML = repos.map(([slug,t,d,lang]) => `
+  <a class="repo" href="https://github.com/MoizSajjad/${esc(slug)}" target="_blank" rel="noopener">
+    <b>${esc(t)}</b><span>${esc(d)}</span><em>${esc(lang)} · view on GitHub</em></a>`).join('');
+
+/* ---------- timeline ---------- */
+const mon = (s) => { const [y,m] = s.split('-').map(Number); return y*12 + m - 1; };
+const t0 = mon('2021-08'), t1 = mon('2026-12'), span = t1 - t0 + 1;
+const years = [2022,2023,2024,2025,2026];
+$('tl').innerHTML =
+  `<div class="axis">${years.map(y => `<span style="left:${(mon(y+'-01')-t0)/span*100}%">${y}</span>`).join('')}</div>` +
+  roles.map(([r,org,a,b,k],i) => {
+    const left = (mon(a)-t0)/span*100, w = Math.max((mon(b)-mon(a)+1)/span*100, 1.6);
+    return `<div class="row"><div class="who">${esc(r)}<small>${esc(org)}</small></div>
+      <div class="track"><div class="bar ${k}" style="left:${left}%;width:${w}%;animation-delay:${i*0.12}s" title="${esc(r)}, ${esc(a)} to ${esc(b)}"></div></div></div>`;
+  }).join('') +
+  `<div class="legend"><span><i style="background:var(--pink)"></i>Current role</span><span><i style="background:var(--ink)"></i>Full-time or internship</span><span><i style="background:var(--soft)"></i>Part-time freelance</span><span><i style="border:2px solid var(--soft)"></i>Degree</span></div>`;
+
+/* ---------- skills map ---------- */
+const uses = (k) => projects.filter(p => p.s.includes(k));
+$('sk').innerHTML = skills.map(([g,list]) => `
+  <div><h3>${esc(g)}</h3><div class="opts">${list.map(k =>
+    `<button type="button" aria-pressed="false" data-k="${esc(k)}">${esc(k)}<sup>${uses(k).length}</sup></button>`).join('')}</div></div>`).join('');
+let picked = null;
+const work = $('projects');
+$('sk').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = b.dataset.k;
+  picked = picked === k ? null : k;
+  document.querySelectorAll('#sk button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === picked)));
+  work.classList.toggle('filtering', !!picked);
+  document.querySelectorAll('.proj').forEach(el => el.classList.toggle('match', !!picked && el.dataset.s.split('|').includes(picked)));
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('hit', c.dataset.k === picked));
+  const out = $('skillout');
+  if (!picked) { out.textContent = ''; return; }
+  const names = uses(picked).map(p => p.t);
+  out.innerHTML = `<b>${esc(picked)}</b> is used in ${names.length} ${names.length === 1 ? 'project' : 'projects'}: ${esc(names.join(', '))}. <a href="#work">See them highlighted</a>.`;
+});
+
+/* ---------- live system diagram ---------- */
+const svg = $('flow'), NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, pts = [], packets = [], nodeEls = [], pkLayer = null, last = 0, spawnAt = 0;
+
+$('tabs').innerHTML = flows.map((f,i) =>
+  `<button type="button" role="tab" id="tab-${f.id}" aria-selected="${i===0}">${esc(f.name)}</button>`).join('');
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick([...b.parentNode.children].indexOf(b)); });
+$('tabs').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const n = (cur + (e.key === 'ArrowRight' ? 1 : flows.length - 1)) % flows.length;
+  pick(n); $('tabs').children[n].focus();
+});
+
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; }
+
+function draw() {
+  const f = flows[cur], W = svg.clientWidth || 600, n = f.nodes.length;
+  const vertical = W < 480;
+  const nw = vertical ? Math.min(W - 40, 240) : Math.min(156, W / 3.3), nh = 56;
+  const H = vertical ? n*nh + (n-1)*26 + 8 : 236;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  svg.textContent = '';
+  pts = f.nodes.map((_, i) => {
+    if (vertical) return { x: W/2, y: 4 + nh/2 + i*(nh+26) };
+    const step = (W - nw - 4) / (n-1);
+    return { x: 2 + nw/2 + i*step, y: i % 2 ? 176 : 48 };
+  });
+  for (let i = 0; i < n-1; i++) {
+    const a = pts[i], b = pts[i+1], my = (a.y + b.y) / 2;
+    const d = vertical ? `M${a.x} ${a.y} L${b.x} ${b.y}` : `M${a.x} ${a.y} C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
+    el('path', { d, class:'wire' }, svg);
+  }
+  pkLayer = el('g', {}, svg);
+  nodeEls = f.nodes.map(([t,k], i) => {
+    const g = el('g', { class:'node', transform:`translate(${pts[i].x - nw/2} ${pts[i].y - nh/2})` }, svg);
+    el('rect', { width:nw, height:nh, rx:12 }, g);
+    el('text', { x:12, y:23 }, g).textContent = t;
+    el('text', { x:12, y:41, class:'k' }, g).textContent = k;
+    return g;
+  });
+  packets = [];
+  if (reduce) nodeEls.forEach(g => g.classList.add('on'));
+}
+
+function pick(i) {
+  cur = i;
+  [...$('tabs').children].forEach((b,j) => b.setAttribute('aria-selected', String(j === i)));
+  $('flowcap').textContent = flows[i].cap;
+  $('flowm').textContent = flows[i].m;
+  $('flowml').textContent = flows[i].ml;
+  draw();
+}
+
+function pos(t) {
+  const i = Math.min(Math.floor(t), pts.length - 2), u = t - i, a = pts[i], b = pts[i+1];
+  const e = u < .5 ? 2*u*u : 1 - ((-2*u+2)**2)/2, r = 1 - e, my = (a.y + b.y) / 2;
+  // cubic bezier with control points (a.x,my) and (b.x,my); a straight line when vertical
+  return { x: r*r*r*a.x + 3*r*r*e*a.x + 3*r*e*e*b.x + e*e*e*b.x,
+           y: r*r*r*a.y + 3*r*r*e*my + 3*r*e*e*my + e*e*e*b.y };
+}
+
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  if (!reduce && pkLayer && pts.length > 1) {
+    if (now > spawnAt) {
+      const c = el('circle', { r:5.5, class: packets.length % 3 ? 'pk' : 'pk b' }, pkLayer);
+      packets.push({ t:0, c }); spawnAt = now + 850;
+    }
+    packets.forEach(p => { p.t += dt * 1.25; if (p.t < pts.length - 1) { const q = pos(p.t); p.c.setAttribute('cx', q.x); p.c.setAttribute('cy', q.y); } });
+    packets = packets.filter(p => { if (p.t >= pts.length - 1) { p.c.remove(); return false; } return true; });
+    nodeEls.forEach((g,i) => g.classList.toggle('on', packets.some(p => Math.abs(p.t - i) < .22)));
+  }
+  requestAnimationFrame(tick);
+}
+
+const ro = new ResizeObserver(() => draw());
+ro.observe(svg);
+pick(0);
+requestAnimationFrame(t => { last = t; tick(t); });
+}
+</script>
+</body>
+</html>
