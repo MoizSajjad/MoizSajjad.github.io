@@ -188,6 +188,8 @@ nav .btn{min-height:40px;padding:0 16px}
 .viz{height:120px;margin:-4px -6px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);position:relative;overflow:hidden}
 .bento.filtering .card:not(.match){opacity:.3}
 .bento.filtering .card.match{border-color:var(--gold)}
+.repos.filtering .repo:not(.match){opacity:.35}
+.repos.filtering .repo.match{border-color:var(--gold)}
 /* viz: forecast */
 .viz svg{position:absolute;inset:0;width:100%;height:100%}
 .v-line{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:600;stroke-dashoffset:600}
@@ -420,7 +422,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
     <div class="rv">
       <div class="kick">04 · Stack</div>
       <h2 class="h2">Skills, tied to <em>real work.</em></h2>
-      <p class="lead">Pick a skill to see which projects use it. The small number is how many.</p>
+      <p class="lead">Pick a skill to see where I've used it: client systems, open-source repos and university work. The small number is how many.</p>
     </div>
     <div class="sk" id="sk"></div>
     <p id="skillout" aria-live="polite"></p>
@@ -473,25 +475,30 @@ const projects = [
     li:['Hierarchical CNN-Transformer: a CNN per flight, a Transformer across flights, rolling forward to 6,000 flights.',
         'Physics-based generator of flight loads, damage and anomalies that produced 2.2 TB of training data.',
         'GPU FastAPI service with Redis-cached forecasts and one model per sensor family.'],
-    s:['Python','PyTorch','FastAPI','Redis','Time series'] },
+    s:['Python','PyTorch','Deep learning','Transformers','FastAPI','Redis','Time series'] },
   { t:'Voice and chat booking assistant', tag:'Client work · Voice AI', big:'~95%', bigl:'intent accuracy, internal testing', viz:'wave', span:2,
     d:'Books, finds and changes flight bookings by phone or chat, connected to the client\'s CRMs.',
     li:['Twilio Media Streams bridged to the OpenAI Realtime API over FastAPI WebSockets, with barge-in.',
         'Calendar tools to create, find and update bookings; HubSpot, Zoho and Monday.com through n8n.'],
-    s:['Python','FastAPI','OpenAI','Twilio','WebSockets','n8n'] },
+    s:['Python','FastAPI','OpenAI','Prompt engineering','Twilio','WebSockets','n8n'] },
   { t:'Colonial Electric', tag:'Client project · Team of 2', big:'38', bigl:'local Facebook groups watched', viz:'leads', span:2,
     d:'Finds homeowners asking for electrical work and drafts replies. My part was the AI pipeline and the dashboard.',
     li:['Scores each post as a lead (0–100) and drafts a comment and DM matched to the right service.',
         'A Claude judge checks every draft for safety and quality and triggers up to two rewrites.',
         'Next.js and Supabase dashboard with live updates, three autonomy modes and an audit log.'],
-    s:['TypeScript','Next.js','React','Tailwind CSS','Supabase','OpenAI','Claude','AI agents'] },
+    s:['TypeScript','Next.js','React','Tailwind CSS','Supabase','OpenAI','Claude','AI agents','Prompt engineering'] },
   { t:'Terence StudyMate AI', tag:'Client project · In progress', big:'GCE', bigl:'O and A Level papers → question bank', viz:'pq', span:2,
     d:'A study assistant for students, served in an app, on WhatsApp and through a partner API.',
     li:['Designed the ingestion pipeline that turns exam PDFs into structured, validated questions with Gemini, including figure crops.',
         'Building the router agent, the retrieval agent (semantic and keyword search, re-ranking) and the subject solvers.'],
-    s:['Python','Flask','Gemini','AI agents','Pinecone','Supabase','RAG'] },
+    s:['Python','Flask','Gemini','AI agents','Prompt engineering','Pinecone','Supabase','RAG'] },
 ];
-const frontlineSkills = ['Python','Flask','JavaScript','LangChain','n8n','OpenAI','Pinecone','Redis','PostgreSQL','SSE','AWS','Docker','RAG','AI agents'];
+const frontlineSkills = ['Python','Flask','REST APIs','JavaScript','LangChain','n8n','OpenAI','Prompt engineering','Pinecone','Redis','PostgreSQL','SQL','SSE','AWS','Docker','RAG','AI agents'];
+// other work that backs a skill (from the experience timeline)
+const otherWork = {
+  'TerraWise (final-year project)': ['RAG','PostgreSQL','SQL','XGBoost','Time series','Data analysis','Python'],
+  'IMARAT internship': ['Python','SQL','Data analysis'],
+};
 
 const roles = [
   ['Feb 2026 – Present','AI Engineer','Aridian Technologies',true,'Embedded with clients as a forward deployed AI engineer: requirements, architecture, build, deployment and post-launch fixes. Frontline Ticketing, proposal automation, Platinum Eagle, Colonial Electric, StudyMate and a voice booking agent.'],
@@ -502,21 +509,21 @@ const roles = [
 ];
 
 const skills = [
-  ['AI and agents',['LangChain','OpenAI','Claude','Gemini','RAG','AI agents','n8n']],
-  ['Machine learning',['PyTorch','Time series']],
-  ['Backend and real-time',['Python','Flask','FastAPI','SSE','WebSockets','Twilio']],
-  ['Data',['PostgreSQL','Supabase','Pinecone','Redis']],
-  ['Frontend',['JavaScript','TypeScript','React','Next.js','Tailwind CSS','HTML']],
-  ['Cloud and integrations',['AWS','Docker','Google APIs']],
+  ['AI and agents',['LangChain','OpenAI','Claude','Gemini','Llama','RAG','AI agents','Prompt engineering','n8n']],
+  ['Machine learning',['PyTorch','Deep learning','NLP','Computer vision','Transformers','Time series','Scikit-learn','XGBoost']],
+  ['MLOps and cloud',['AWS','Docker','Kubernetes','MLflow','Airflow','DVC','CI/CD']],
+  ['Backend and real-time',['Python','Flask','FastAPI','REST APIs','SSE','WebSockets','Twilio','Google APIs']],
+  ['Data',['SQL','PostgreSQL','Supabase','Redis','Pinecone','ChromaDB','Data analysis']],
+  ['Frontend and demos',['JavaScript','TypeScript','React','Next.js','Tailwind CSS','HTML','Streamlit','Gradio']],
 ];
 
 const repos = [
-  ['Agentic-Rag-System','Agentic RAG with self-correction','Planner, retriever, verifier and memory agents that catch and fix hallucinated answers.','Python'],
-  ['English-Urdu-Neural-Machine-Translation-with-LSTM-and-Transformer-Architectures-on-the-UMC005-Corpus','English–Urdu translation','LSTM with attention against a Transformer, trained from scratch on a small corpus.','PyTorch'],
-  ['Legal-Clause-Similarity-Detection','Legal clause similarity','Siamese BiLSTM against BiLSTM with additive attention.','PyTorch'],
-  ['Signature-Identification-CNN-HOG-SVM','Signature identification','CNN against HOG + SVM on 64 signers, up to 99.6% accuracy.','Python'],
-  ['Innovate-mlops-pipeline','End-to-end MLOps','Airflow, MLflow, DVC, Jenkins, GitHub Actions, Docker and Kubernetes.','Python'],
-  ['Comparative-Analysis-of-CNN-Vision-Transformer-and-ResNet-18-on-CIFAR-10','CNN, ViT and ResNet-18','Three architectures compared on CIFAR-10, with a Gradio demo.','PyTorch'],
+  ['Agentic-Rag-System','Agentic RAG with self-correction','Planner, retriever, verifier and memory agents that catch and fix hallucinated answers.','Python',['Python','RAG','AI agents','Llama','ChromaDB','Streamlit','Prompt engineering']],
+  ['English-Urdu-Neural-Machine-Translation-with-LSTM-and-Transformer-Architectures-on-the-UMC005-Corpus','English–Urdu translation','LSTM with attention against a Transformer, trained from scratch on a small corpus.','PyTorch',['Python','PyTorch','Deep learning','NLP','Transformers','Gradio']],
+  ['Legal-Clause-Similarity-Detection','Legal clause similarity','Siamese BiLSTM against BiLSTM with additive attention.','PyTorch',['Python','PyTorch','Deep learning','NLP']],
+  ['Signature-Identification-CNN-HOG-SVM','Signature identification','CNN against HOG + SVM on 64 signers, up to 99.6% accuracy.','Python',['Python','PyTorch','Deep learning','Computer vision','Scikit-learn']],
+  ['Innovate-mlops-pipeline','End-to-end MLOps','Airflow, MLflow, DVC, Jenkins, GitHub Actions, Docker and Kubernetes.','Python',['Python','MLflow','Airflow','DVC','Docker','Kubernetes','CI/CD','Flask','Streamlit','Scikit-learn']],
+  ['Comparative-Analysis-of-CNN-Vision-Transformer-and-ResNet-18-on-CIFAR-10','CNN, ViT and ResNet-18','Three architectures compared on CIFAR-10, with a Gradio demo.','PyTorch',['Python','PyTorch','Deep learning','Computer vision','Transformers','Gradio']],
 ];
 
 const stack = ['Python','LangChain','OpenAI','Claude','Gemini','PyTorch','FastAPI','Flask','n8n','Pinecone','Redis','PostgreSQL','Supabase','Next.js','TypeScript','Twilio','Docker','AWS','Server-Sent Events','WebSockets'];
@@ -740,7 +747,8 @@ $('tl').insertAdjacentHTML('beforeend', roles.map(([d,r,o,now,p]) => `
   <div class="role"><div class="d">${esc(d)}${now?'<span class="now"><span class="live"></span>now</span>':''}</div><h3>${esc(r)}</h3><div class="o">${esc(o)}</div><p>${esc(p)}</p></div>`).join(''));
 
 /* ================= skills ================= */
-const uses = (k) => [...(frontlineSkills.includes(k) ? ['Frontline Ticketing'] : []), ...projects.filter(p => p.s.includes(k)).map(p => p.t)];
+const uses = (k) => [...(frontlineSkills.includes(k) ? ['Frontline Ticketing'] : []), ...projects.filter(p => p.s.includes(k)).map(p => p.t),
+  ...repos.filter(r => r[4].includes(k)).map(r => r[1]), ...Object.keys(otherWork).filter(w => otherWork[w].includes(k))];
 $('sk').innerHTML = skills.map(([g,list]) => `
   <div class="skg rv"><h3>${esc(g)}</h3><div class="opts">${list.map(k =>
     `<button type="button" aria-pressed="false" data-k="${esc(k)}">${esc(k)}<sup>${uses(k).length}</sup></button>`).join('')}</div></div>`).join('');
@@ -750,17 +758,19 @@ $('sk').addEventListener('click', (e) => {
   const k = b.dataset.k; picked = picked === k ? null : k;
   document.querySelectorAll('#sk button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === picked)));
   $('bento').classList.toggle('filtering', !!picked);
-  document.querySelectorAll('.card').forEach(el => el.classList.toggle('match', !!picked && el.dataset.s.split('|').includes(picked)));
+  document.querySelectorAll('.card, .repo').forEach(el => el.classList.toggle('match', !!picked && el.dataset.s.split('|').includes(picked)));
+  $('repos').classList.toggle('filtering', !!picked);
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('hit', c.dataset.k === picked));
   const out = $('skillout');
   if (!picked) { out.textContent = ''; return; }
   const names = uses(picked);
-  out.innerHTML = `<b>${esc(picked)}</b> is used in ${names.length} ${names.length === 1 ? 'project' : 'projects'}: ${esc(names.join(', '))}. <a href="#work">See them highlighted</a>.`;
+  const where = document.querySelector('#bento .card.match') ? '#work' : '#code';
+  out.innerHTML = `<b>${esc(picked)}</b> is used in ${names.length} ${names.length === 1 ? 'project' : 'projects'}: ${esc(names.join(', '))}. <a href="${where}">See them highlighted</a>.`;
 });
 
 /* ================= repos ================= */
-$('repos').innerHTML = repos.map(([slug,t,d,lang],i) => `
-  <a class="repo rv" style="transition-delay:${(i%3)*.06}s" href="https://github.com/MoizSajjad/${esc(slug)}" target="_blank" rel="noopener">
+$('repos').innerHTML = repos.map(([slug,t,d,lang,sk],i) => `
+  <a class="repo rv" data-s="${esc(sk.join('|'))}" style="transition-delay:${(i%3)*.06}s" href="https://github.com/MoizSajjad/${esc(slug)}" target="_blank" rel="noopener">
     <div class="t"><span>${esc(lang)}</span><span class="ar">↗</span></div><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('');
 
 /* ================= reveal, nav, progress, magnetic ================= */
