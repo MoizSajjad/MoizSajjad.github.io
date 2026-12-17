@@ -183,6 +183,11 @@ nav .btn{min-height:40px;padding:0 16px}
 .card ul{margin:16px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}
 .card li{margin-bottom:6px}.card li::marker{color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.shots a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:border-color .2s,transform .3s var(--ease)}
+.shots a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:1000/1294;object-fit:cover}
+.card p.shotnote{margin-top:8px;font:400 12px/1.5 var(--mono);color:var(--mute)}
 .chip{font:400 11.5px var(--mono);padding:5px 9px;border-radius:7px;border:1px solid var(--line2);color:var(--soft);transition:all .2s}
 .chip.hit{background:var(--gold);border-color:var(--gold);color:#16130d}
 .viz{height:120px;margin:-4px -6px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -465,16 +470,20 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 /* ================= data ================= */
 const projects = [
   { t:'Automated proposal generation', tag:'Client production · Document automation', big:'500+', bigl:'proposals, each in under 14 s', viz:'docs', span:3,
-    d:'A property-services client fills in one form and gets a branded, multi-page proposal in Google Docs, tailored to the client\'s situation.',
+    d:'A property-services client spent 2+ hours redesigning and checking every proposal by hand. Now staff fill in one form and get a branded, multi-page Google Docs proposal in under 14 seconds, with no copy-paste or formatting errors.',
     li:['n8n workflow from a 19-field intake form to a finished Google Docs proposal.',
         'Content logic tailors objectives, scope of services and fees to each case.',
         'Google Docs API layout: Street View photo of the property, page breaks, signature and footer.'],
+    shots:[['samples/proposal-1-letter.jpg','Generated proposal, cover letter with a Street View photo of the property'],
+           ['samples/proposal-2-pricing.jpg','Generated proposal, investment summary and payment terms'],
+           ['samples/proposal-3-scope.jpg','Generated proposal, scope of services table']],
+    shotsNote:'Pages from a test proposal the workflow generated. Client name, logo, contact details and fees are blurred.',
     s:['n8n','JavaScript','Google APIs','HTML'] },
   { t:'Platinum Eagle Aerospace · FLEX AI™', tag:'Client production · Forecasting', big:'422–542 µε', bigl:'mean error, held-out aircraft, next 50 flights', viz:'fc', span:3,
     d:'The strain-forecasting AI behind FLEX AI™, Platinum Eagle Aerospace\'s structural health monitoring and trending platform for aircraft.',
-    li:['Hierarchical CNN-Transformer: a CNN per flight, a Transformer across flights, rolling forward to 6,000 flights.',
+    li:['Hierarchical CNN-Transformer: a CNN per flight, a Transformer across flights, rolling forward to 6,000 flights today and scaling to the client\'s 25,000-cycle target.',
         'Physics-based generator of flight loads, damage and anomalies that produced 2.2 TB of training data.',
-        'GPU FastAPI service with Redis-cached forecasts and one model per sensor family.'],
+        'Deployed on AWS EC2 with an NVIDIA T4 GPU: a FastAPI service with Redis-cached forecasts and one model per sensor family.'],
     s:['Python','PyTorch','Deep learning','Transformers','FastAPI','Redis','Time series'] },
   { t:'Voice and chat booking assistant', tag:'Client work · Voice AI', big:'~95%', bigl:'intent accuracy, internal testing', viz:'wave', span:2,
     d:'Books, finds and changes flight bookings by phone or chat, connected to the client\'s CRMs.',
@@ -736,6 +745,7 @@ $('bento').innerHTML = projects.map((p,i) => `
     <p>${esc(p.d)}</p>
     <div class="big"><b>${esc(p.big)}</b><span>${esc(p.bigl)}</span></div>
     <ul>${p.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${p.shots ? `<div class="shots">${p.shots.map(([src,alt]) => `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(alt)}" loading="lazy" width="1000" height="1294"></a>`).join('')}</div><p class="shotnote">${esc(p.shotsNote)}</p>` : ''}
     <div class="chips">${p.s.map(x => `<span class="chip" data-k="${esc(x)}">${esc(x)}</span>`).join('')}</div>
   </article>`).join('');
 document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
