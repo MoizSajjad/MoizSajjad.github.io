@@ -24,7 +24,7 @@
 <style>
 :root{color-scheme:dark;
   --bg:#111316;--bg2:#15181c;--card:#191c21;--card2:#1e2227;--line:#2a2f36;--line2:#363c44;
-  --ink:#f3efe7;--soft:#a7aeb5;--mute:#737c85;--gold:#d4a85a;--gold2:#ecc684;--teal:#4fb3c4;--green:#3ecf8e;--red:#e36d5d;
+  --ink:#f3efe7;--soft:#a7aeb5;--mute:#8f979f;--gold:#d4a85a;--gold2:#ecc684;--teal:#4fb3c4;--green:#3ecf8e;--red:#e36d5d;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--head:"Space Grotesk",Inter,sans-serif;
   --pad:max(5vw,18px);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -52,6 +52,7 @@ nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 16px var(--head);margin-right:auto}
 .mono-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--head);color:#111;background:conic-gradient(from 210deg,var(--gold),var(--gold2),var(--gold));box-shadow:0 0 0 3px rgba(212,168,90,.15)}
 .links{display:flex;gap:4px}
+.navcta{display:flex;gap:8px}
 .links a{position:relative;text-decoration:none;color:var(--soft);font:500 13px var(--mono);padding:8px 12px;border-radius:8px;transition:color .2s}
 .links a:hover,.links a.on{color:var(--ink)}
 .links a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:1px;background:var(--gold)}
@@ -313,7 +314,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 @media(max-width:600px){
   .sk,.repos{grid-template-columns:minmax(0,1fr)}
   .stat{padding:24px 14px}.stat:nth-child(odd){padding-left:0}
-  nav .btn{display:none}
+  nav .btn.gold{display:none}
+  nav .navcta .btn{min-height:38px;padding:0 14px}
   .tbody{min-height:420px}
   .steps li b{min-width:0}
 }
@@ -331,7 +333,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   <div class="wrap">
     <a class="brand" href="#top"><span class="mono-av" aria-hidden="true">MS</span>Moiz Sajjad</a>
     <div class="links" id="links"><a href="#frontline">Flagship</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Stack</a><a href="#code">Code</a></div>
-    <a class="btn gold" href="#contact">Hire me</a>
+    <div class="navcta"><a class="btn" href="Muhammad_Moiz_Sajjad_Resume.pdf" download>CV ↓</a><a class="btn gold" href="#contact">Hire me</a></div>
   </div>
 </nav>
 
@@ -454,6 +456,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       <a class="btn gold mag" href="mailto:moizsajjad2010@gmail.com">moizsajjad2010@gmail.com <span class="ar">→</span></a>
       <a class="btn mag" href="https://www.linkedin.com/in/muhammadmoizsajjad" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn mag" href="https://github.com/MoizSajjad" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn mag" href="Muhammad_Moiz_Sajjad_Resume.pdf" download>Download CV ↓</a>
     </div>
   </div>
 </section>
@@ -479,12 +482,12 @@ const projects = [
            ['samples/proposal-3-scope.jpg','Generated proposal, scope of services table']],
     shotsNote:'Pages from a test proposal the workflow generated. Client name, logo, contact details and fees are blurred.',
     s:['n8n','JavaScript','Google APIs','HTML'] },
-  { t:'Platinum Eagle Aerospace · FLEX AI™', tag:'Client production · Forecasting', big:'422–542 µε', bigl:'mean error, held-out aircraft, next 50 flights', viz:'fc', span:3,
+  { t:'Platinum Eagle Aerospace · FLEX AI™', tag:'Client production · Forecasting', big:'575–700 µε', bigl:'RMSE, held-out aircraft, next 50 flights', viz:'fc', span:3,
     d:'The strain-forecasting AI behind FLEX AI™, Platinum Eagle Aerospace\'s structural health monitoring and trending platform for aircraft.',
     li:['Hierarchical CNN-Transformer: a CNN per flight, a Transformer across flights, rolling forward to 6,000 flights today and scaling to the client\'s 25,000-cycle target.',
         'Physics-based generator of flight loads, damage and anomalies that produced 2.2 TB of training data.',
         'Deployed on AWS EC2 with an NVIDIA T4 GPU: a FastAPI service with Redis-cached forecasts and one model per sensor family.'],
-    s:['Python','PyTorch','Deep learning','Transformers','FastAPI','Redis','Time series'] },
+    s:['Python','PyTorch','Deep learning','Transformers','FastAPI','Redis','Time series','AWS','Model monitoring'] },
   { t:'Voice and chat booking assistant', tag:'Client work · Voice AI', big:'~95%', bigl:'intent accuracy, internal testing', viz:'wave', span:2,
     d:'Books, finds and changes flight bookings by phone or chat, connected to the client\'s CRMs.',
     li:['Twilio Media Streams bridged to the OpenAI Realtime API over FastAPI WebSockets, with barge-in.',
@@ -495,43 +498,44 @@ const projects = [
     li:['Scores each post as a lead (0–100) and drafts a comment and DM matched to the right service.',
         'A Claude judge checks every draft for safety and quality and triggers up to two rewrites.',
         'Next.js and Supabase dashboard with live updates, three autonomy modes and an audit log.'],
-    s:['TypeScript','Next.js','React','Tailwind CSS','Supabase','OpenAI','Claude','AI agents','Prompt engineering'] },
+    s:['TypeScript','Next.js','React','Tailwind CSS','Supabase','OpenAI','OpenRouter','Claude','AI agents','Prompt engineering'] },
   { t:'Terence StudyMate AI', tag:'Client project · In progress', big:'GCE', bigl:'O and A Level papers → question bank', viz:'pq', span:2,
     d:'A study assistant for students, served in an app, on WhatsApp and through a partner API.',
     li:['Designed the ingestion pipeline that turns exam PDFs into structured, validated questions with Gemini, including figure crops.',
         'Building the router agent, the retrieval agent (semantic and keyword search, re-ranking) and the subject solvers.'],
-    s:['Python','Flask','Gemini','AI agents','Prompt engineering','Pinecone','Supabase','RAG'] },
+    s:['Python','Flask','Gemini','OpenRouter','AI agents','Prompt engineering','Pinecone','Supabase','RAG'] },
 ];
-const frontlineSkills = ['Python','Flask','REST APIs','JavaScript','LangChain','n8n','OpenAI','Prompt engineering','Pinecone','Redis','PostgreSQL','SQL','SSE','AWS','Docker','RAG','AI agents'];
+const frontlineSkills = ['Python','Flask','REST APIs','JavaScript','LangChain','n8n','OpenAI','Prompt engineering','Pinecone','Redis','PostgreSQL','SQL','SSE','AWS','Docker','RAG','AI agents','Fine-tuning'];
 // other work that backs a skill (from the experience timeline)
 const otherWork = {
-  'TerraWise (final-year project)': ['RAG','PostgreSQL','SQL','XGBoost','Time series','Data analysis','Python'],
+  'TerraWise (final-year project)': ['RAG','PostgreSQL','SQL','Hugging Face','Fine-tuning','Gemini','FastAPI','Next.js','TypeScript','Web scraping','Data analysis','Python'],
+  'Invisio freelance bots and pipelines': ['LangChain','LlamaIndex','OpenAI','Gemini','RAG','AI agents','FastAPI','Python','Web scraping'],
   'IMARAT internship': ['Python','SQL','Data analysis'],
 };
 
 const roles = [
   ['Feb 2026 – Present','AI Engineer','Aridian Technologies',true,'Embedded with clients as a forward deployed AI engineer: requirements, architecture, build, deployment and post-launch fixes. Frontline Ticketing, proposal automation, FLEX AI™ for Platinum Eagle Aerospace, Colonial Electric, StudyMate and a voice booking agent.'],
   ['Sep 2025 – Jan 2026','Associate AI Engineer','Sauverse',false,'Built an AI social-media analysis pipeline that extracts motivation signals, demographics and personality traits from influencer content.'],
-  ['May 2024 – Jun 2026','Full Stack AI Engineer','Invisio Solutions · part-time freelance',false,'FastAPI and RAG applications for freelance clients, alongside university and my first roles.'],
+  ['May 2024 – Jun 2026','Full Stack AI Engineer','Invisio Solutions · part-time freelance',false,'Multiple automation and customer-service bots for clients with LangChain and LlamaIndex RAG, plus scraping and ETL pipelines, e.g. 14,000+ products from 9 furniture-brand catalogs loaded into a WooCommerce store. Part-time, alongside university and my first roles.'],
   ['Jul 2024 – Aug 2024','Data Analytics Intern','IMARAT',false,'Exploratory analysis of 200K+ real-estate records with Python and SQL to surface investment trends.'],
-  ['Aug 2021 – Dec 2025','BS Data Science','FAST-NUCES Islamabad',false,'Team final-year project: TerraWise, a real-estate investment advisor with hybrid RAG on PGVector, XGBoost forecasting and text-to-SQL.'],
+  ['Aug 2021 – Dec 2025','BS Data Science','FAST-NUCES Islamabad',false,'Team final-year project (3 people): TerraWise, a real-estate investment advisor for Islamabad and Rawalpindi. I built the data scraping, FastAPI backend, Next.js frontend, risk and fraud models, and the Gemini chatbot with hybrid RAG and text-to-SQL.'],
 ];
 
 const skills = [
-  ['AI and agents',['LangChain','OpenAI','Claude','Gemini','Llama','RAG','AI agents','Prompt engineering','n8n']],
-  ['Machine learning',['PyTorch','Deep learning','NLP','Computer vision','Transformers','Time series','Scikit-learn','XGBoost']],
-  ['MLOps and cloud',['AWS','Docker','Kubernetes','MLflow','Airflow','DVC','CI/CD']],
+  ['AI and agents',['LangChain','LlamaIndex','OpenAI','OpenRouter','Claude','Gemini','Llama','Hugging Face','RAG','AI agents','Fine-tuning','Prompt engineering','n8n']],
+  ['Machine learning',['PyTorch','Deep learning','NLP','Computer vision','Transformers','Time series','Scikit-learn']],
+  ['MLOps and cloud',['AWS','Docker','Kubernetes','MLflow','Airflow','DVC','CI/CD','Model monitoring']],
   ['Backend and real-time',['Python','Flask','FastAPI','REST APIs','SSE','WebSockets','Twilio','Google APIs']],
-  ['Data',['SQL','PostgreSQL','Supabase','Redis','Pinecone','ChromaDB','Data analysis']],
+  ['Data',['SQL','PostgreSQL','Supabase','Redis','Pinecone','ChromaDB','Web scraping','Data analysis']],
   ['Frontend and demos',['JavaScript','TypeScript','React','Next.js','Tailwind CSS','HTML','Streamlit','Gradio']],
 ];
 
 const repos = [
-  ['Agentic-Rag-System','Agentic RAG with self-correction','Planner, retriever, verifier and memory agents that catch and fix hallucinated answers.','Python',['Python','RAG','AI agents','Llama','ChromaDB','Streamlit','Prompt engineering']],
+  ['Agentic-Rag-System','Agentic RAG with self-correction','Planner, retriever, verifier and memory agents that catch and fix hallucinated answers.','Python',['Python','RAG','AI agents','Llama','Hugging Face','ChromaDB','Streamlit','Prompt engineering']],
   ['English-Urdu-Neural-Machine-Translation-with-LSTM-and-Transformer-Architectures-on-the-UMC005-Corpus','English–Urdu translation','LSTM with attention against a Transformer, trained from scratch on a small corpus.','PyTorch',['Python','PyTorch','Deep learning','NLP','Transformers','Gradio']],
   ['Legal-Clause-Similarity-Detection','Legal clause similarity','Siamese BiLSTM against BiLSTM with additive attention.','PyTorch',['Python','PyTorch','Deep learning','NLP']],
   ['Signature-Identification-CNN-HOG-SVM','Signature identification','CNN against HOG + SVM on 64 signers, up to 99.6% accuracy.','Python',['Python','PyTorch','Deep learning','Computer vision','Scikit-learn']],
-  ['Innovate-mlops-pipeline','End-to-end MLOps','Airflow, MLflow, DVC, Jenkins, GitHub Actions, Docker and Kubernetes.','Python',['Python','MLflow','Airflow','DVC','Docker','Kubernetes','CI/CD','Flask','Streamlit','Scikit-learn']],
+  ['Innovate-mlops-pipeline','End-to-end MLOps','Airflow, MLflow, DVC, Jenkins, GitHub Actions, Docker and Kubernetes.','Python',['Python','MLflow','Airflow','DVC','Docker','Kubernetes','CI/CD','Model monitoring','Flask','Streamlit','Scikit-learn']],
   ['Comparative-Analysis-of-CNN-Vision-Transformer-and-ResNet-18-on-CIFAR-10','CNN, ViT and ResNet-18','Three architectures compared on CIFAR-10, with a Gradio demo.','PyTorch',['Python','PyTorch','Deep learning','Computer vision','Transformers','Gradio']],
 ];
 
