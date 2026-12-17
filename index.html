@@ -512,7 +512,7 @@ const projects = [
     li:['Hierarchical CNN-Transformer: a CNN per flight, a Transformer across flights, rolling forward to 6,000 flights today and scaling to the client\'s 25,000-cycle target.',
         'Physics-based generator of flight loads, damage and anomalies that produced 2.2 TB of training data.',
         'Deployed on AWS EC2 with an NVIDIA T4 GPU: a FastAPI service with Redis-cached forecasts and one model per sensor family.'],
-    s:['Python','PyTorch','Deep learning','Transformers','FastAPI','Redis','Time series','AWS','Model monitoring'] },
+    s:['Python','PyTorch','Deep learning','Transformers','FastAPI','Redis','Time series','Fine-tuning','AWS','Model monitoring'] },
   { t:'Voice and chat booking assistant', tag:'Client work · Voice AI', big:'~95%', bigl:'intent accuracy, internal testing', viz:'wave', span:2,
     d:'Books, finds and changes flight bookings by phone or chat, connected to the client\'s CRMs.',
     li:['Twilio Media Streams bridged to the OpenAI Realtime API over FastAPI WebSockets, with barge-in.',
@@ -530,10 +530,10 @@ const projects = [
         'Building the router agent, the retrieval agent (semantic and keyword search, re-ranking) and the subject solvers.'],
     s:['Python','Flask','Gemini','OpenRouter','AI agents','Prompt engineering','Pinecone','Supabase','RAG'] },
 ];
-const frontlineSkills = ['Python','Flask','REST APIs','JavaScript','LangChain','n8n','OpenAI','Prompt engineering','Pinecone','Redis','PostgreSQL','SQL','SSE','AWS','Docker','RAG','AI agents','Fine-tuning'];
+const frontlineSkills = ['Python','Flask','REST APIs','JavaScript','LangChain','n8n','OpenAI','Prompt engineering','Pinecone','Redis','PostgreSQL','SQL','SSE','AWS','Docker','RAG','AI agents'];
 // other work that backs a skill (from the experience timeline)
 const otherWork = {
-  'TerraWise (final-year project)': ['RAG','PostgreSQL','SQL','Hugging Face','Fine-tuning','Gemini','FastAPI','Next.js','TypeScript','Web scraping','Data analysis','Python'],
+  'TerraWise (final-year project)': ['RAG','PostgreSQL','SQL','Hugging Face','Gemini','FastAPI','Next.js','TypeScript','Web scraping','Data analysis','Python'],
   'Invisio freelance bots and pipelines': ['LangChain','LlamaIndex','OpenAI','Gemini','RAG','AI agents','FastAPI','Python','Web scraping'],
   'IMARAT internship': ['Python','SQL','Data analysis'],
 };
@@ -542,14 +542,14 @@ const roles = [
   ['Feb 2026 – Present','AI Engineer','Aridian Technologies',true,'Embedded with clients as a forward deployed AI engineer: requirements, architecture, build, deployment and post-launch fixes. Frontline Ticketing, proposal automation, FLEX AI™ for Platinum Eagle Aerospace, Colonial Electric, StudyMate and a voice booking agent.'],
   ['Sep 2025 – Jan 2026','Associate AI Engineer','Sauverse',false,'Built an AI social-media analysis pipeline that extracts motivation signals, demographics and personality traits from influencer content.'],
   ['May 2024 – Jun 2026','Full Stack AI Engineer','Invisio Solutions · part-time freelance',false,'Multiple automation and customer-service bots for clients with LangChain and LlamaIndex RAG, plus scraping and ETL pipelines, e.g. 14,000+ products from 9 furniture-brand catalogs loaded into a WooCommerce store. Part-time, alongside university and my first roles.'],
-  ['Jul 2024 – Aug 2024','Data Analytics Intern','IMARAT',false,'Exploratory analysis of 200K+ real-estate records with Python and SQL to surface investment trends.'],
+  ['Jul 2024 – Aug 2024','Data Analytics Intern','IMARAT',false,'Analyzed 200K+ real-estate records with Python and SQL, cut manual reporting about 40% with automated reports, and built Power BI dashboards.'],
   ['Aug 2021 – Dec 2025','BS Data Science','FAST-NUCES Islamabad',false,'Team final-year project (3 people): TerraWise, a real-estate investment advisor for Islamabad and Rawalpindi. I built the data scraping, FastAPI backend, Next.js frontend, risk and fraud models, and the Gemini chatbot with hybrid RAG and text-to-SQL.'],
 ];
 
 const skills = [
-  ['AI and agents',['LangChain','LlamaIndex','OpenAI','OpenRouter','Claude','Gemini','Llama','Hugging Face','RAG','AI agents','Fine-tuning','Prompt engineering','n8n']],
-  ['Machine learning',['PyTorch','Deep learning','NLP','Computer vision','Transformers','Time series','Scikit-learn']],
-  ['MLOps and cloud',['AWS','Docker','Kubernetes','MLflow','Airflow','DVC','CI/CD','Model monitoring']],
+  ['AI and agents',['LangChain','LlamaIndex','OpenAI','OpenRouter','Claude','Gemini','Llama','Hugging Face','RAG','AI agents','Prompt engineering','n8n']],
+  ['Machine learning',['PyTorch','Deep learning','NLP','Computer vision','Transformers','Time series','Fine-tuning','Scikit-learn']],
+  ['MLOps and cloud',['AWS','GCP','Docker','Kubernetes','MLflow','Airflow','DVC','CI/CD','Model monitoring']],
   ['Backend and real-time',['Python','Flask','FastAPI','REST APIs','SSE','WebSockets','Twilio','Google APIs']],
   ['Data',['SQL','PostgreSQL','Supabase','Redis','Pinecone','ChromaDB','Web scraping','Data analysis']],
   ['Frontend and demos',['JavaScript','TypeScript','React','Next.js','Tailwind CSS','HTML','Streamlit','Gradio']],
@@ -561,7 +561,8 @@ const repos = [
   ['Legal-Clause-Similarity-Detection','Legal clause similarity','Siamese BiLSTM against BiLSTM with additive attention.','PyTorch',['Python','PyTorch','Deep learning','NLP']],
   ['Signature-Identification-CNN-HOG-SVM','Signature identification','CNN against HOG + SVM on 64 signers, up to 99.6% accuracy.','Python',['Python','PyTorch','Deep learning','Computer vision','Scikit-learn']],
   ['Innovate-mlops-pipeline','End-to-end MLOps','Airflow, MLflow, DVC, Jenkins, GitHub Actions, Docker and Kubernetes.','Python',['Python','MLflow','Airflow','DVC','Docker','Kubernetes','CI/CD','Model monitoring','Flask','Streamlit','Scikit-learn']],
-  ['Comparative-Analysis-of-CNN-Vision-Transformer-and-ResNet-18-on-CIFAR-10','CNN, ViT and ResNet-18','Three architectures compared on CIFAR-10, with a Gradio demo.','PyTorch',['Python','PyTorch','Deep learning','Computer vision','Transformers','Gradio']],
+  ['Comparative-Analysis-of-CNN-Vision-Transformer-and-ResNet-18-on-CIFAR-10','CNN, ViT and ResNet-18','Three architectures compared on CIFAR-10, with a Gradio demo.','PyTorch',['Python','PyTorch','Deep learning','Computer vision','Transformers','Fine-tuning','Gradio']],
+  ['fastapi-bigquery-demo','FastAPI on Google Cloud','Serverless API on Cloud Run that writes to and queries BigQuery; container built with Cloud Build.','Python',['Python','FastAPI','GCP','Docker','SQL','REST APIs']],
 ];
 
 const stack = ['Python','LangChain','OpenAI','Claude','Gemini','PyTorch','FastAPI','Flask','n8n','Pinecone','Redis','PostgreSQL','Supabase','Next.js','TypeScript','Twilio','Docker','AWS','Server-Sent Events','WebSockets'];
